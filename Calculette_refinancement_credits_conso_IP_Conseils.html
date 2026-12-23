@@ -1,9 +1,416 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculette de regroupement de crédits consommation — IP Conseils</title><style>
-:root{--pink:#ec3b83;--ink:#17233c;--muted:#65728c;--bg:#f4f6fa;--line:#dce3ee;--green:#08794b}*{box-sizing:border-box}body{margin:0;font:15px Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}header{background:white;border-bottom:4px solid var(--pink)}.head{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;gap:20px}.head img{width:min(480px,65%);height:auto;object-fit:contain}.tag{font-size:12px;color:var(--muted);text-align:right}.wrap{max-width:1180px;margin:30px auto;padding:0 22px 40px}h1{font-size:27px;margin:0 0 7px}h2{font-size:19px;margin:0 0 18px}p.sub{color:var(--muted);margin:0 0 22px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:24px;margin-bottom:18px;box-shadow:0 6px 22px #13213d08}.rowhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;background:#e9edf4;color:var(--ink)}.btn.pink{background:var(--pink);color:white}.btn:hover{filter:brightness(.96)}.credit{display:grid;grid-template-columns:1.35fr 1fr 1fr auto;gap:12px;align-items:end;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fcfdff}.credit .del{min-width:42px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}input[type=text],input[type=number]{width:100%;padding:12px;border:1px solid #cbd5e4;border-radius:9px;font-size:16px;color:var(--ink);background:white}input:focus{outline:2px solid #f6a2c5;outline-offset:1px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.stat{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:17px}.stat strong{display:block;font-size:26px;margin-top:9px}.stat small{color:var(--muted)}.controls{display:grid;grid-template-columns:1fr 1fr;gap:25px}.slidehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:12px}.value{font-weight:800;font-size:20px;color:var(--pink)}input[type=range]{width:100%;accent-color:var(--pink);cursor:pointer}.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}.out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.out .stat:first-child{background:#fff0f6;border-color:#ffc4dc}.out .stat:first-child strong{color:#b31359}.difference{font-weight:800}.positive{color:var(--green)}.negative{color:#b52637}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.note{font-size:12px;line-height:1.6;color:var(--muted)}.empty{padding:18px;color:var(--muted);border:1px dashed var(--line);border-radius:10px}.details{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.details p{margin:7px 0}button:focus-visible{outline:3px solid #f7a0c3}@media(max-width:760px){.head img{width:70%}.tag{display:none}.credit{grid-template-columns:1fr 1fr}.credit .field:first-child{grid-column:1/-1}.stats,.out{grid-template-columns:1fr}.controls{grid-template-columns:1fr}h1{font-size:23px}}@media print{body{background:white}.wrap{max-width:none;margin:15px auto}.card{box-shadow:none;break-inside:avoid}.btn,.del,.actions{display:none!important}input[type=range]{display:none}.head{padding:10px 20px}.credit{break-inside:avoid}}
-</style></head><body><header><div class="head"><img alt="IP Conseils et Rénov’Conseils" src="assets/logo.png"><div class="tag">Votre projet. Notre expertise.<br>Outil interne — Rendez-vous découverte</div></div></header><main class="wrap"><h1>Calculette de refinancement des crédits consommation</h1><p class="sub">Saisissez les crédits existants, puis ajustez la durée et le taux pour comparer les mensualités.</p><section class="card"><div class="rowhead"><h2>1. Crédits consommation en cours</h2><button class="btn pink" id="add">+ Ajouter un crédit</button></div><div id="credits"></div><div class="stats"><div class="stat"><small>Nombre de crédits</small><strong id="count">0</strong></div><div class="stat"><small>Total des mensualités actuelles</small><strong id="oldMonthly">0 €</strong></div><div class="stat"><small>Total des capitaux restants dus</small><strong id="capital">0 €</strong></div></div></section><section class="card"><h2>2. Paramètres du refinancement</h2><div class="controls"><div><div class="slidehead"><label for="months"><b>Durée du nouveau crédit</b></label><span class="value" id="monthsLabel">60 mois · 5 ans</span></div><input type="range" id="months" min="24" max="84" step="1" value="60"><div class="ends"><span>24 mois (2 ans)</span><span>84 mois (7 ans)</span></div></div><div><div class="slidehead"><label for="rate"><b>Taux annuel débiteur fixe (hypothèse)</b></label><span class="value" id="rateLabel">7,0 %</span></div><input type="range" id="rate" min="5" max="10" step="0.1" value="7"><div class="ends"><span>5,0 %</span><span>10,0 %</span></div></div></div></section><section class="card"><h2>3. Comparaison avant / après refinancement</h2><div class="out"><div class="stat"><small>Nouvelle mensualité estimée</small><strong id="newMonthly">0 €</strong><small>Hors assurance et frais</small></div><div class="stat"><small>Variation mensuelle</small><strong id="savings">0 €</strong><small id="savingsText">Écart avec les mensualités actuelles</small></div><div class="stat"><small>Coût des intérêts du nouveau crédit</small><strong id="interest">0 €</strong><small>Sur la durée choisie, hors frais</small></div></div><div class="details"><p><b>Capital refinancé :</b> <span id="refinanced">0 €</span></p><p><b>Montant total remboursé sur le nouveau crédit :</b> <span id="totalRepaid">0 €</span></p><p><b>Durée retenue :</b> <span id="durationDetail">60 mois</span> — <b>Taux :</b> <span id="rateDetail">7,0 %</span></p></div><div class="actions"><button class="btn pink" onclick="window.print()">Imprimer / PDF</button><button class="btn" id="reset">Réinitialiser</button></div><p class="note">Simulation indicative d'un nouveau prêt amortissable à taux fixe, refinançant uniquement la somme des capitaux restants dus. Ne comprend pas les indemnités de remboursement anticipé, les frais de dossier, les frais de courtage, l'assurance ni d'éventuels frais de garantie. La diminution de mensualité peut augmenter le coût total. Le coût restant des crédits actuels ne peut pas être comparé sans connaître leurs durées et conditions résiduelles. Aucun accord de financement n'est garanti.</p></section></main><script>
-const eur=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);
-const credits=document.getElementById('credits');const $=id=>document.getElementById(id);let nextId=0;
-function addCredit(name='',monthly='',balance=''){const id=++nextId;const el=document.createElement('div');el.className='credit';el.dataset.id=id;el.innerHTML=`<div class="field"><label for="name${id}">Crédit / organisme (facultatif)</label><input id="name${id}" type="text" placeholder="Crédit ${id}"></div><div class="field"><label for="monthly${id}">Mensualité actuelle (€)</label><input id="monthly${id}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Montant"></div><div class="field"><label for="balance${id}">Capital restant dû (€)</label><input id="balance${id}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Montant"></div><button class="btn del" type="button" aria-label="Supprimer ce crédit" title="Supprimer">✕</button>`;el.querySelector('input[type=text]').value=name;el.querySelectorAll('input[type=number]')[0].value=monthly;el.querySelectorAll('input[type=number]')[1].value=balance;el.querySelectorAll('input').forEach(x=>x.addEventListener('input',calculate));el.querySelector('.del').onclick=()=>{el.remove();calculate()};credits.append(el);calculate()}
-function calculate(){let totalMonthly=0,capital=0,valid=0;for(const el of credits.children){const inputs=el.querySelectorAll('input[type=number]');const m=Math.max(0,Number(inputs[0].value)||0),c=Math.max(0,Number(inputs[1].value)||0);totalMonthly+=m;capital+=c;if(m>0||c>0)valid++}const n=Number($('months').value),annual=Number($('rate').value),r=annual/1200;const payment=capital>0?capital*r/(1-Math.pow(1+r,-n)):0;const paid=payment*n,interest=Math.max(0,paid-capital),diff=totalMonthly-payment;$('count').textContent=String(valid);$('oldMonthly').textContent=eur(totalMonthly);$('capital').textContent=eur(capital);$('monthsLabel').textContent=n+' mois · '+(n/12).toLocaleString('fr-FR',{maximumFractionDigits:2})+' ans';$('rateLabel').textContent=annual.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';$('newMonthly').textContent=eur(payment);$('savings').textContent=(diff>0?'+':'')+eur(diff);$('savings').className=diff>=0?'positive':'negative';$('savingsText').textContent=diff>=0?'Réduction mensuelle estimée':'Augmentation mensuelle estimée';$('interest').textContent=eur(interest);$('refinanced').textContent=eur(capital);$('totalRepaid').textContent=eur(paid);$('durationDetail').textContent=n+' mois';$('rateDetail').textContent=annual.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' %'}
-$('add').onclick=()=>addCredit();$('months').addEventListener('input',calculate);$('rate').addEventListener('input',calculate);$('reset').onclick=()=>{credits.innerHTML='';$('months').value='60';$('rate').value='7';nextId=0;addCredit();addCredit()};addCredit();addCredit();
-</script></body></html>
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Calculette de regroupement de crédits consommation — IP Conseils</title>
+    <style>
+        :root {
+            --pink: #ec3b83;
+            --ink: #17233c;
+            --muted: #65728c;
+            --bg: #f4f6fa;
+            --line: #dce3ee;
+            --green: #08794b
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font: 15px Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--ink)
+        }
+
+        header {
+            background: white;
+            border-bottom: 4px solid var(--pink)
+        }
+
+        .head {
+            max-width: 1180px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            gap: 20px
+        }
+
+        .head img {
+            width: min(480px, 65%);
+            height: auto;
+            object-fit: contain
+        }
+
+        .tag {
+            font-size: 12px;
+            color: var(--muted);
+            text-align: right
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 30px auto;
+            padding: 0 22px 40px
+        }
+
+        h1 {
+            font-size: 27px;
+            margin: 0 0 7px
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 0 0 18px
+        }
+
+        p.sub {
+            color: var(--muted);
+            margin: 0 0 22px
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            padding: 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 22px #13213d08
+        }
+
+        .rowhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 9px;
+            padding: 11px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #e9edf4;
+            color: var(--ink)
+        }
+
+        .btn.pink {
+            background: var(--pink);
+            color: white
+        }
+
+        .btn:hover {
+            filter: brightness(.96)
+        }
+
+        .credit {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+            margin: 12px 0;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            background: #fcfdff
+        }
+
+        .credit .del {
+            min-width: 42px
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px
+        }
+
+        input[type=text],
+        input[type=number] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e4;
+            border-radius: 9px;
+            font-size: 16px;
+            color: var(--ink);
+            background: white
+        }
+
+        input:focus {
+            outline: 2px solid #f6a2c5;
+            outline-offset: 1px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 16px
+        }
+
+        .stat {
+            background: #f7f9fc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 17px
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 26px;
+            margin-top: 9px
+        }
+
+        .stat small {
+            color: var(--muted)
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px
+        }
+
+        .slidehead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 12px
+        }
+
+        .value {
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--pink)
+        }
+
+        input[type=range] {
+            width: 100%;
+            accent-color: var(--pink);
+            cursor: pointer
+        }
+
+        .ends {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 6px
+        }
+
+        .out {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .out .stat:first-child {
+            background: #fff0f6;
+            border-color: #ffc4dc
+        }
+
+        .out .stat:first-child strong {
+            color: #b31359
+        }
+
+        .difference {
+            font-weight: 800
+        }
+
+        .positive {
+            color: var(--green)
+        }
+
+        .negative {
+            color: #b52637
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px
+        }
+
+        .note {
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--muted)
+        }
+
+        .empty {
+            padding: 18px;
+            color: var(--muted);
+            border: 1px dashed var(--line);
+            border-radius: 10px
+        }
+
+        .details {
+            margin-top: 18px;
+            border-top: 1px solid var(--line);
+            padding-top: 16px
+        }
+
+        .details p {
+            margin: 7px 0
+        }
+
+        button:focus-visible {
+            outline: 3px solid #f7a0c3
+        }
+
+        @media(max-width:760px) {
+            .head img {
+                width: 70%
+            }
+
+            .tag {
+                display: none
+            }
+
+            .credit {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .credit .field:first-child {
+                grid-column: 1/-1
+            }
+
+            .stats,
+            .out {
+                grid-template-columns: 1fr
+            }
+
+            .controls {
+                grid-template-columns: 1fr
+            }
+
+            h1 {
+                font-size: 23px
+            }
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .wrap {
+                max-width: none;
+                margin: 15px auto
+            }
+
+            .card {
+                box-shadow: none;
+                break-inside: avoid
+            }
+
+            .btn,
+            .del,
+            .actions,
+            .noprint {
+                display: none !important
+            }
+
+            input[type=range] {
+                display: none
+            }
+
+            .head {
+                padding: 10px 20px
+            }
+
+            .credit {
+                break-inside: avoid
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="head"><img alt="IP Conseils et Rénov’Conseils" src="assets/logo.png">
+            <div class="tag">Votre projet. Notre expertise.<br>Outil interne — Rendez-vous découverte</div>
+        </div>
+    </header>
+    <main class="wrap">
+        <div class="noprint" style="margin:10px 0 18px"><a href="index.html"
+                        style="display:inline-block;background:#fff0f6;border:1px solid #ffc9df;border-radius:8px;padding:8px 14px;font:700 13px Arial,Helvetica,sans-serif;color:#a81f59;text-decoration:none">&larr;
+                        Retour à la liste des outils </a></div>
+        <h1>Calculette de refinancement des crédits consommation</h1>
+        
+        <p class="sub">Saisissez les crédits existants, puis ajustez la durée et le taux pour comparer les mensualités.
+        </p>
+        <section class="card">
+            <div class="rowhead">
+                <h2>1. Crédits consommation en cours</h2><button class="btn pink" id="add">+ Ajouter un crédit</button>
+            </div>
+            <div id="credits"></div>
+            <div class="stats">
+                <div class="stat"><small>Nombre de crédits</small><strong id="count">0</strong></div>
+                <div class="stat"><small>Total des mensualités actuelles</small><strong id="oldMonthly">0 €</strong>
+                </div>
+                <div class="stat"><small>Total des capitaux restants dus</small><strong id="capital">0 €</strong></div>
+            </div>
+        </section>
+        <section class="card">
+            <h2>2. Paramètres du refinancement</h2>
+            <div class="controls">
+                <div>
+                    <div class="slidehead"><label for="months"><b>Durée du nouveau crédit</b></label><span class="value"
+                            id="monthsLabel">60 mois · 5 ans</span></div><input type="range" id="months" min="24"
+                        max="84" step="1" value="60">
+                    <div class="ends"><span>24 mois (2 ans)</span><span>84 mois (7 ans)</span></div>
+                </div>
+                <div>
+                    <div class="slidehead"><label for="rate"><b>Taux annuel débiteur fixe (hypothèse)</b></label><span
+                            class="value" id="rateLabel">7,0 %</span></div><input type="range" id="rate" min="5"
+                        max="10" step="0.1" value="7">
+                    <div class="ends"><span>5,0 %</span><span>10,0 %</span></div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <h2>3. Comparaison avant / après refinancement</h2>
+            <div class="out">
+                <div class="stat"><small>Nouvelle mensualité estimée</small><strong id="newMonthly">0
+                        €</strong><small>Hors assurance et frais</small></div>
+                <div class="stat"><small>Variation mensuelle</small><strong id="savings">0 €</strong><small
+                        id="savingsText">Écart avec les mensualités actuelles</small></div>
+                <div class="stat"><small>Coût des intérêts du nouveau crédit</small><strong id="interest">0
+                        €</strong><small>Sur la durée choisie, hors frais</small></div>
+            </div>
+            <div class="details">
+                <p><b>Capital refinancé :</b> <span id="refinanced">0 €</span></p>
+                <p><b>Montant total remboursé sur le nouveau crédit :</b> <span id="totalRepaid">0 €</span></p>
+                <p><b>Durée retenue :</b> <span id="durationDetail">60 mois</span> — <b>Taux :</b> <span
+                        id="rateDetail">7,0 %</span></p>
+            </div>
+            <div class="actions"><button class="btn pink" onclick="window.print()">Imprimer / PDF</button><button
+                    class="btn" id="reset">Réinitialiser</button></div>
+            <p class="note">Simulation indicative d'un nouveau prêt amortissable à taux fixe, refinançant uniquement la
+                somme des capitaux restants dus. Ne comprend pas les indemnités de remboursement anticipé, les frais de
+                dossier, les frais de courtage, l'assurance ni d'éventuels frais de garantie. La diminution de
+                mensualité peut augmenter le coût total. Le coût restant des crédits actuels ne peut pas être comparé
+                sans connaître leurs durées et conditions résiduelles. Aucun accord de financement n'est garanti.</p>
+        </section>
+    </main>
+    <script>
+        const eur = n => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 }).format(n);
+        const credits = document.getElementById('credits'); const $ = id => document.getElementById(id); let nextId = 0;
+        function addCredit(name = '', monthly = '', balance = '') { const id = ++nextId; const el = document.createElement('div'); el.className = 'credit'; el.dataset.id = id; el.innerHTML = `<div class="field"><label for="name${id}">Crédit / organisme (facultatif)</label><input id="name${id}" type="text" placeholder="Crédit ${id}"></div><div class="field"><label for="monthly${id}">Mensualité actuelle (€)</label><input id="monthly${id}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Montant"></div><div class="field"><label for="balance${id}">Capital restant dû (€)</label><input id="balance${id}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Montant"></div><button class="btn del" type="button" aria-label="Supprimer ce crédit" title="Supprimer">✕</button>`; el.querySelector('input[type=text]').value = name; el.querySelectorAll('input[type=number]')[0].value = monthly; el.querySelectorAll('input[type=number]')[1].value = balance; el.querySelectorAll('input').forEach(x => x.addEventListener('input', calculate)); el.querySelector('.del').onclick = () => { el.remove(); calculate() }; credits.append(el); calculate() }
+        function calculate() { let totalMonthly = 0, capital = 0, valid = 0; for (const el of credits.children) { const inputs = el.querySelectorAll('input[type=number]'); const m = Math.max(0, Number(inputs[0].value) || 0), c = Math.max(0, Number(inputs[1].value) || 0); totalMonthly += m; capital += c; if (m > 0 || c > 0) valid++ } const n = Number($('months').value), annual = Number($('rate').value), r = annual / 1200; const payment = capital > 0 ? capital * r / (1 - Math.pow(1 + r, -n)) : 0; const paid = payment * n, interest = Math.max(0, paid - capital), diff = totalMonthly - payment; $('count').textContent = String(valid); $('oldMonthly').textContent = eur(totalMonthly); $('capital').textContent = eur(capital); $('monthsLabel').textContent = n + ' mois · ' + (n / 12).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' ans'; $('rateLabel').textContent = annual.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %'; $('newMonthly').textContent = eur(payment); $('savings').textContent = (diff > 0 ? '+' : '') + eur(diff); $('savings').className = diff >= 0 ? 'positive' : 'negative'; $('savingsText').textContent = diff >= 0 ? 'Réduction mensuelle estimée' : 'Augmentation mensuelle estimée'; $('interest').textContent = eur(interest); $('refinanced').textContent = eur(capital); $('totalRepaid').textContent = eur(paid); $('durationDetail').textContent = n + ' mois'; $('rateDetail').textContent = annual.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %' }
+        $('add').onclick = () => addCredit(); $('months').addEventListener('input', calculate); $('rate').addEventListener('input', calculate); $('reset').onclick = () => { credits.innerHTML = ''; $('months').value = '60'; $('rate').value = '7'; nextId = 0; addCredit(); addCredit() }; addCredit(); addCredit();
+    </script>
+</body>
+
+</html>

@@ -1,23 +1,471 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Rétroplanning dossier | IP Conseils · Rénov’Conseils</title><style>:root{--pink:#ec3b83;--dark:#202536;--muted:#687083;--line:#e5e8ef;--green:#27bb52}*{box-sizing:border-box}body{margin:0;background:#f6f7fa;color:var(--dark);font-family:Arial,Helvetica,sans-serif}.wrap{max-width:1160px;margin:auto;padding:28px 20px}.header{background:white;border-bottom:4px solid var(--pink)}.brand{display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:30px;letter-spacing:-1px;font-weight:300;color:var(--pink)}.logo b{font-weight:800}.sub{font-size:13px;color:var(--muted)}h1{font-size:28px;margin:0 0 8px}h2{font-size:19px;margin:0 0 18px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin:20px 0;box-shadow:0 6px 22px #17213b08}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input{width:100%;padding:12px;border:1px solid #cdd3df;border-radius:10px;font-size:16px;color:var(--dark)}.field small{display:block;color:var(--muted);margin-top:6px;font-size:12px}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}button{border:0;background:var(--pink);color:white;padding:12px 17px;border-radius:10px;font-weight:bold;cursor:pointer}button.secondary{background:#edf0f5;color:#293145}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.highlight{background:#fff5f9;border:1px solid #ffd6e6;border-radius:14px;padding:18px}.highlight:nth-child(2){background:#f1f9f4;border-color:#c9eed5}.highlight:nth-child(3){background:#f4f7fc;border-color:#dce4f2}.highlight .label{font-size:13px;color:#596173;font-weight:bold}.highlight .date{font-size:25px;font-weight:800;margin-top:9px}.highlight .detail{font-size:12px;color:#6b7280;margin-top:6px}.track{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:40px 0 12px}.track:before{content:"";position:absolute;left:2%;right:2%;top:19px;height:5px;background:var(--green)}.step{position:relative;text-align:center;flex:1;min-width:0}.dot{height:20px;width:20px;border:5px solid white;outline:3px solid var(--green);background:var(--green);border-radius:50%;margin:11px auto 18px}.step.key .dot{outline-color:var(--pink);background:var(--pink)}.step .name{font-size:12px;font-weight:bold;overflow-wrap:anywhere}.step .when{font-size:12px;color:#687083;margin-top:5px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{background:#f7f8fb;font-size:12px;text-transform:uppercase;color:#5d6575}tr.key td:first-child{font-weight:bold;color:#c31b61}.note{color:var(--muted);font-size:13px;line-height:1.55}.warning{background:#fff8e8;padding:12px;border-left:3px solid #e5aa27;border-radius:6px}.printhead{display:none}@media(max-width:760px){.fields,.summary{grid-template-columns:1fr}.track{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.track:before{display:none}.brand{flex-wrap:wrap}.logo{font-size:24px}}@page{size:A4 landscape;margin:10mm}@media print{body{background:white}.wrap{padding:10px;max-width:none}.header{border-bottom:2px solid var(--pink)}.panel{box-shadow:none;margin:10px 0;padding:14px;break-inside:avoid}.buttons,.noprint{display:none!important}.track{margin:20px 0}.highlight .date{font-size:20px}.printhead{display:block}} .official-logo{display:block;width:min(510px,100%);height:auto;max-height:115px;object-fit:contain;object-position:left center}.logo{flex:1;min-width:260px}@media print{.official-logo{width:340px;max-height:78px}} </style><style>.fields{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.fields{grid-template-columns:1fr}}</style></head><body><header class="header"><div class="wrap brand"><div class="logo"><img alt="IP Conseils et Rénov’Conseils" class="official-logo" src="assets/logo.png"/></div><div class="sub">Votre projet. Notre expertise.</div></div></header><main class="wrap"><h1>Calculette de rétroplanning dossier</h1><p class="sub">Fixer une date objectif de réception des pièces dès le rendez-vous découverte.</p>
-<section class="panel"><h2>Votre projet</h2><div class="fields"><div class="field"><label for="act">Date acte / réalisation *</label><input id="act" type="date"/></div><div class="field"><label for="daypref">Préférence R2 proposition / DIP</label><select id="daypref" style="width:100%;padding:12px;border:1px solid #cdd3df;border-radius:10px;font-size:16px"><option value="both">Jeudi ou vendredi</option><option value="thu">Jeudi uniquement</option><option value="fri">Vendredi uniquement</option></select></div></div><div class="buttons"><button id="calculate">Calculer le rétroplanning</button><button class="secondary" id="reset">Réinitialiser</button></div></section>
-<section class="panel"><h2>Dates objectifs</h2><div class="summary"><div class="highlight"><div class="label">Date limite de réception de toutes les pièces</div><div class="date" id="docsDate">—</div><div class="detail">Dépôt des pièces le dimanche précédent, avec 3 jours ouvrés complets minimum avant le R2</div></div><div class="highlight"><div class="label">R2 — Rendez-vous proposition / DIP</div><div class="date" id="r2Date">—</div><div class="detail" id="r2Detail">Au plus tard 54 jours avant la réalisation</div></div><div class="highlight"><div class="label">Date acte / réalisation</div><div class="date" id="actDate">—</div><div class="detail">Mise à disposition des fonds — date objectif</div></div></div><h2 style="margin-top:28px">Timeline du dossier</h2><div class="track" id="track"></div><div class="tablewrap"><table><thead><tr><th>Étape</th><th>Date cible</th><th>Calcul / délai</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">Le rendez-vous découverte (R1) est daté du jour d’utilisation de la calculette. Le R2 doit intervenir au plus tard 54 jours avant la réalisation. Les pièces sont attendues au plus tard le dimanche précédent le R2, sous réserve de disposer de 3 jours ouvrés complets (lundi à vendredi) pour leur étude avant le rendez-vous. Le R2 est avancé au jeudi ou vendredi précédent si nécessaire. Les jours fériés ne sont pas décomptés : vérifier manuellement les semaines concernées. Les délais bancaires et notariaux restent à confirmer.</p></section></main><script>
-const $=id=>document.getElementById(id),DAY=86400000;let last=[];
-function parseDate(s){if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12))}
-function add(d,n){return new Date(d.getTime()+n*DAY)}
-function iso(d){return d.toISOString().slice(0,10)}
-function fmt(d){return new Intl.DateTimeFormat('fr-FR',{weekday:'short',day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(d)}
-function priorPreferred(d,pref){let out=new Date(d);for(let i=0;i<7;i++){const w=out.getUTCDay();if((pref==='both'&&(w===4||w===5))||(pref==='thu'&&w===4)||(pref==='fri'&&w===5))return out;out=add(out,-1)}return out}
-function workingDaysStrictlyBetween(a,b){let count=0;for(let d=add(a,1);d.getTime()<b.getTime();d=add(d,1)){const w=d.getUTCDay();if(w>=1&&w<=5)count++}return count}
-function docsDeadline(r2){let d=add(r2,-1);while(d.getUTCDay()!==0)d=add(d,-1);while(workingDaysStrictlyBetween(d,r2)<3)d=add(d,-7);return d}
-function calculate(){const act=parseDate($('act').value);if(!act){for(const id of ['docsDate','r2Date','actDate'])$(id).textContent='—';$('track').innerHTML='';$('rows').innerHTML='';last=[];return}
-const now=new Date(),r1=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),12)),r2limit=add(act,-54),r2=priorPreferred(r2limit,$('daypref').value),docs=docsDeadline(r2),mandat=add(r2,1),bank=add(r2,5),fiche=add(r2,26),conform=add(r2,33),rdvPret=add(r2,35);
-const entries=[{name:'Rendez-vous découverte (R1)',date:r1,ref:'Date du jour (utilisation de la calculette)',key:true},{name:'Réception de toutes les pièces — date limite',date:docs,ref:'Dimanche précédent le R2 ; 3 jours ouvrés complets minimum',key:true},{name:'R2 — Proposition / DIP',date:r2,ref:'Au plus tard J − 54 ; jeudi/vendredi',key:true},{name:'Mandat (repère)',date:mandat,ref:'R2 + 1 jour'},{name:'Dépôt banque (repère)',date:bank,ref:'R2 + 5 jours'},{name:'Fiche conseil (repère)',date:fiche,ref:'R2 + 26 jours'},{name:'Conformité (repère)',date:conform,ref:'R2 + 33 jours'},{name:'Rendez-vous de prêt (repère)',date:rdvPret,ref:'R2 + 35 jours'},{name:'Acte / réalisation — fonds disponibles',date:act,ref:'J',key:true}];
-last=entries;$('docsDate').textContent=fmt(docs);$('r2Date').textContent=fmt(r2);$('actDate').textContent=fmt(act);$('r2Detail').textContent='Dernière date admissible : '+fmt(r2limit)+' · '+workingDaysStrictlyBetween(docs,r2)+' jours ouvrés complets pour étudier les pièces';
-$('track').innerHTML=[entries[0],entries[1],entries[2],entries[4],entries[6],entries[8]].map(e=>`<div class="step ${e.key?'key':''}"><div class="dot"></div><div class="name">${e.name}</div><div class="when">${fmt(e.date)}</div></div>`).join('');
-$('rows').innerHTML=entries.map(e=>`<tr class="${e.key?'key':''}"><td>${e.name}</td><td>${fmt(e.date)}</td><td>${e.ref}</td></tr>`).join('');
-localStorage.setItem('argos-retroplanning-v5',JSON.stringify({act:$('act').value,daypref:$('daypref').value}))}
-$('calculate').onclick=calculate;$('reset').onclick=()=>{if(confirm('Effacer les paramètres enregistrés ?')){localStorage.removeItem('argos-retroplanning-v5');$('act').value='';$('daypref').value='both';calculate()}};
-for(const id of ['act','daypref'])$(id).addEventListener('change',calculate);
-try{const x=JSON.parse(localStorage.getItem('argos-retroplanning-v5')||localStorage.getItem('argos-retroplanning-v4')||localStorage.getItem('argos-retroplanning-v3')||'null');if(x){for(const k of ['act','daypref'])if(x[k]!==undefined)$(k).value=x[k]}}catch(e){}calculate();
-</script></body></html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Rétroplanning dossier | IP Conseils · Rénov’Conseils</title>
+    <style>
+        :root {
+            --pink: #ec3b83;
+            --dark: #202536;
+            --muted: #687083;
+            --line: #e5e8ef;
+            --green: #27bb52
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f6f7fa;
+            color: var(--dark);
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        .wrap {
+            max-width: 1160px;
+            margin: auto;
+            padding: 28px 20px
+        }
+
+        .header {
+            background: white;
+            border-bottom: 4px solid var(--pink)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .logo {
+            font-size: 30px;
+            letter-spacing: -1px;
+            font-weight: 300;
+            color: var(--pink)
+        }
+
+        .logo b {
+            font-weight: 800
+        }
+
+        .sub {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0 0 8px
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 0 0 18px
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 6px 22px #17213b08
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px
+        }
+
+        .field input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cdd3df;
+            border-radius: 10px;
+            font-size: 16px;
+            color: var(--dark)
+        }
+
+        .field small {
+            display: block;
+            color: var(--muted);
+            margin-top: 6px;
+            font-size: 12px
+        }
+
+        .buttons {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 20px
+        }
+
+        button {
+            border: 0;
+            background: var(--pink);
+            color: white;
+            padding: 12px 17px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer
+        }
+
+        button.secondary {
+            background: #edf0f5;
+            color: #293145
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px
+        }
+
+        .highlight {
+            background: #fff5f9;
+            border: 1px solid #ffd6e6;
+            border-radius: 14px;
+            padding: 18px
+        }
+
+        .highlight:nth-child(2) {
+            background: #f1f9f4;
+            border-color: #c9eed5
+        }
+
+        .highlight:nth-child(3) {
+            background: #f4f7fc;
+            border-color: #dce4f2
+        }
+
+        .highlight .label {
+            font-size: 13px;
+            color: #596173;
+            font-weight: bold
+        }
+
+        .highlight .date {
+            font-size: 25px;
+            font-weight: 800;
+            margin-top: 9px
+        }
+
+        .highlight .detail {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 6px
+        }
+
+        .track {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 40px 0 12px
+        }
+
+        .track:before {
+            content: "";
+            position: absolute;
+            left: 2%;
+            right: 2%;
+            top: 19px;
+            height: 5px;
+            background: var(--green)
+        }
+
+        .step {
+            position: relative;
+            text-align: center;
+            flex: 1;
+            min-width: 0
+        }
+
+        .dot {
+            height: 20px;
+            width: 20px;
+            border: 5px solid white;
+            outline: 3px solid var(--green);
+            background: var(--green);
+            border-radius: 50%;
+            margin: 11px auto 18px
+        }
+
+        .step.key .dot {
+            outline-color: var(--pink);
+            background: var(--pink)
+        }
+
+        .step .name {
+            font-size: 12px;
+            font-weight: bold;
+            overflow-wrap: anywhere
+        }
+
+        .step .when {
+            font-size: 12px;
+            color: #687083;
+            margin-top: 5px
+        }
+
+        .tablewrap {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        th {
+            background: #f7f8fb;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #5d6575
+        }
+
+        tr.key td:first-child {
+            font-weight: bold;
+            color: #c31b61
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.55
+        }
+
+        .warning {
+            background: #fff8e8;
+            padding: 12px;
+            border-left: 3px solid #e5aa27;
+            border-radius: 6px
+        }
+
+        .printhead {
+            display: none
+        }
+
+        @media(max-width:760px) {
+
+            .fields,
+            .summary {
+                grid-template-columns: 1fr
+            }
+
+            .track {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px
+            }
+
+            .track:before {
+                display: none
+            }
+
+            .brand {
+                flex-wrap: wrap
+            }
+
+            .logo {
+                font-size: 24px
+            }
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 10mm
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .wrap {
+                padding: 10px;
+                max-width: none
+            }
+
+            .header {
+                border-bottom: 2px solid var(--pink)
+            }
+
+            .panel {
+                box-shadow: none;
+                margin: 10px 0;
+                padding: 14px;
+                break-inside: avoid
+            }
+
+            .buttons,
+            .noprint {
+                display: none !important
+            }
+
+            .track {
+                margin: 20px 0
+            }
+
+            .highlight .date {
+                font-size: 20px
+            }
+
+            .printhead {
+                display: block
+            }
+        }
+
+        .official-logo {
+            display: block;
+            width: min(510px, 100%);
+            height: auto;
+            max-height: 115px;
+            object-fit: contain;
+            object-position: left center
+        }
+
+        .logo {
+            flex: 1;
+            min-width: 260px
+        }
+
+        @media print {
+            .official-logo {
+                width: 340px;
+                max-height: 78px
+            }
+        }
+    </style>
+    <style>
+        .fields {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        @media(max-width:760px) {
+            .fields {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="wrap brand">
+            <div class="logo"><img alt="IP Conseils et Rénov’Conseils" class="official-logo" src="assets/logo.png" />
+            </div>
+            <div class="sub">Votre projet. Notre expertise.</div>
+        </div>
+    </header>
+    <main class="wrap">
+        <div class="noprint" style="margin:10px 0 18px"><a href="index.html"
+                        style="display:inline-block;background:#fff0f6;border:1px solid #ffc9df;border-radius:8px;padding:8px 14px;font:700 13px Arial,Helvetica,sans-serif;color:#a81f59;text-decoration:none">&larr;
+                        Retour à la liste des outils </a></div>
+        <h1>Calculette de rétroplanning dossier</h1>
+        <p class="sub">Fixer une date objectif de réception des pièces dès le rendez-vous découverte.</p>
+        <section class="panel">
+            <h2>Votre projet</h2>
+            <div class="fields">
+                <div class="field"><label for="act">Date acte / réalisation *</label><input id="act" type="date" />
+                </div>
+                <div class="field"><label for="daypref">Préférence R2 proposition / DIP</label><select id="daypref"
+                        style="width:100%;padding:12px;border:1px solid #cdd3df;border-radius:10px;font-size:16px">
+                        <option value="both">Jeudi ou vendredi</option>
+                        <option value="thu">Jeudi uniquement</option>
+                        <option value="fri">Vendredi uniquement</option>
+                    </select></div>
+            </div>
+            <div class="buttons"><button id="calculate">Calculer le rétroplanning</button><button class="secondary"
+                    id="reset">Réinitialiser</button></div>
+        </section>
+        <section class="panel">
+            <h2>Dates objectifs</h2>
+            <div class="summary">
+                <div class="highlight">
+                    <div class="label">Date limite de réception de toutes les pièces</div>
+                    <div class="date" id="docsDate">—</div>
+                    <div class="detail">Dépôt des pièces le dimanche précédent, avec 3 jours ouvrés complets minimum
+                        avant le R2</div>
+                </div>
+                <div class="highlight">
+                    <div class="label">R2 — Rendez-vous proposition / DIP</div>
+                    <div class="date" id="r2Date">—</div>
+                    <div class="detail" id="r2Detail">Au plus tard 54 jours avant la réalisation</div>
+                </div>
+                <div class="highlight">
+                    <div class="label">Date acte / réalisation</div>
+                    <div class="date" id="actDate">—</div>
+                    <div class="detail">Mise à disposition des fonds — date objectif</div>
+                </div>
+            </div>
+            <h2 style="margin-top:28px">Timeline du dossier</h2>
+            <div class="track" id="track"></div>
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Étape</th>
+                            <th>Date cible</th>
+                            <th>Calcul / délai</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+            <p class="note">Le rendez-vous découverte (R1) est daté du jour d’utilisation de la calculette. Le R2 doit
+                intervenir au plus tard 54 jours avant la réalisation. Les pièces sont attendues au plus tard le
+                dimanche précédent le R2, sous réserve de disposer de 3 jours ouvrés complets (lundi à vendredi) pour
+                leur étude avant le rendez-vous. Le R2 est avancé au jeudi ou vendredi précédent si nécessaire. Les
+                jours fériés ne sont pas décomptés : vérifier manuellement les semaines concernées. Les délais bancaires
+                et notariaux restent à confirmer.</p>
+        </section>
+    </main>
+    <script>
+        const $ = id => document.getElementById(id), DAY = 86400000; let last = [];
+        function parseDate(s) { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, 12)) }
+        function add(d, n) { return new Date(d.getTime() + n * DAY) }
+        function iso(d) { return d.toISOString().slice(0, 10) }
+        function fmt(d) { return new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d) }
+        function priorPreferred(d, pref) { let out = new Date(d); for (let i = 0; i < 7; i++) { const w = out.getUTCDay(); if ((pref === 'both' && (w === 4 || w === 5)) || (pref === 'thu' && w === 4) || (pref === 'fri' && w === 5)) return out; out = add(out, -1) } return out }
+        function workingDaysStrictlyBetween(a, b) { let count = 0; for (let d = add(a, 1); d.getTime() < b.getTime(); d = add(d, 1)) { const w = d.getUTCDay(); if (w >= 1 && w <= 5) count++ } return count }
+        function docsDeadline(r2) { let d = add(r2, -1); while (d.getUTCDay() !== 0) d = add(d, -1); while (workingDaysStrictlyBetween(d, r2) < 3) d = add(d, -7); return d }
+        function calculate() {
+            const act = parseDate($('act').value); if (!act) { for (const id of ['docsDate', 'r2Date', 'actDate']) $(id).textContent = '—'; $('track').innerHTML = ''; $('rows').innerHTML = ''; last = []; return }
+            const now = new Date(), r1 = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), 12)), r2limit = add(act, -54), r2 = priorPreferred(r2limit, $('daypref').value), docs = docsDeadline(r2), mandat = add(r2, 1), bank = add(r2, 5), fiche = add(r2, 26), conform = add(r2, 33), rdvPret = add(r2, 35);
+            const entries = [{ name: 'Rendez-vous découverte (R1)', date: r1, ref: 'Date du jour (utilisation de la calculette)', key: true }, { name: 'Réception de toutes les pièces — date limite', date: docs, ref: 'Dimanche précédent le R2 ; 3 jours ouvrés complets minimum', key: true }, { name: 'R2 — Proposition / DIP', date: r2, ref: 'Au plus tard J − 54 ; jeudi/vendredi', key: true }, { name: 'Mandat (repère)', date: mandat, ref: 'R2 + 1 jour' }, { name: 'Dépôt banque (repère)', date: bank, ref: 'R2 + 5 jours' }, { name: 'Fiche conseil (repère)', date: fiche, ref: 'R2 + 26 jours' }, { name: 'Conformité (repère)', date: conform, ref: 'R2 + 33 jours' }, { name: 'Rendez-vous de prêt (repère)', date: rdvPret, ref: 'R2 + 35 jours' }, { name: 'Acte / réalisation — fonds disponibles', date: act, ref: 'J', key: true }];
+            last = entries; $('docsDate').textContent = fmt(docs); $('r2Date').textContent = fmt(r2); $('actDate').textContent = fmt(act); $('r2Detail').textContent = 'Dernière date admissible : ' + fmt(r2limit) + ' · ' + workingDaysStrictlyBetween(docs, r2) + ' jours ouvrés complets pour étudier les pièces';
+            $('track').innerHTML = [entries[0], entries[1], entries[2], entries[4], entries[6], entries[8]].map(e => `<div class="step ${e.key ? 'key' : ''}"><div class="dot"></div><div class="name">${e.name}</div><div class="when">${fmt(e.date)}</div></div>`).join('');
+            $('rows').innerHTML = entries.map(e => `<tr class="${e.key ? 'key' : ''}"><td>${e.name}</td><td>${fmt(e.date)}</td><td>${e.ref}</td></tr>`).join('');
+            localStorage.setItem('argos-retroplanning-v5', JSON.stringify({ act: $('act').value, daypref: $('daypref').value }))
+        }
+        $('calculate').onclick = calculate; $('reset').onclick = () => { if (confirm('Effacer les paramètres enregistrés ?')) { localStorage.removeItem('argos-retroplanning-v5'); $('act').value = ''; $('daypref').value = 'both'; calculate() } };
+        for (const id of ['act', 'daypref']) $(id).addEventListener('change', calculate);
+        try { const x = JSON.parse(localStorage.getItem('argos-retroplanning-v5') || localStorage.getItem('argos-retroplanning-v4') || localStorage.getItem('argos-retroplanning-v3') || 'null'); if (x) { for (const k of ['act', 'daypref']) if (x[k] !== undefined) $(k).value = x[k] } } catch (e) { } calculate();
+    </script>
+</body>
+
+</html>

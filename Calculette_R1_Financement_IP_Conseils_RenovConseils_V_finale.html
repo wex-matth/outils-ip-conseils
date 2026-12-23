@@ -1,13 +1,590 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Calculette R1 — IP Conseils / Rénov’Conseils</title><style>
-:root{--pink:#ec3b83;--ink:#1f2937;--muted:#64748b;--line:#e2e8f0;--bg:#f5f6fa;--green:#147d59}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}header{background:#fff;border-bottom:4px solid var(--pink)}.head{max-width:1260px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brandimg{display:block;width:min(470px,60vw);height:auto}.tag{font-size:13px;color:var(--muted)}.wrap{max-width:1260px;margin:auto;padding:25px 22px 50px}h1{font-size:29px;margin:5px 0 7px}h2{font-size:19px;margin:0 0 17px}h3{font-size:15px;margin:16px 0 9px}.intro{color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 4px 20px #12213b08}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px;font:inherit;background:#fff;color:var(--ink)}.field small{font-size:11px;color:var(--muted);display:block;margin-top:5px}.pill{display:inline-block;background:#fff0f6;color:#a81f59;padding:5px 9px;border-radius:99px;font-size:12px;font-weight:bold;margin-bottom:8px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:15px;border-radius:12px;background:#f8fafc;border:1px solid var(--line)}.stat.primary{background:#fff1f7;border-color:#ffc9df}.stat.green{background:#effaf4;border-color:#bcebd1}.stat .lbl{font-size:12px;color:var(--muted)}.stat .num{font-size:25px;font-weight:800;margin-top:8px;overflow-wrap:anywhere}.stat .hint{font-size:11px;color:var(--muted);margin-top:5px}.tablebox{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#f7f8fb;color:#475569;font-size:12px}td strong{color:#a51e59}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;background:var(--pink);color:white;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer}.btn.alt{background:#e9edf3;color:#263347}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f7a8c9}.notice{padding:14px;background:#fff9ed;border-left:4px solid #d69e24;border-radius:7px;font-size:13px;line-height:1.55}.soft{background:#f8fafc;padding:12px;border-radius:10px}.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.check{display:flex;gap:9px;align-items:flex-start;font-size:13px}.check input{accent-color:var(--pink);width:17px;height:17px}.footer{color:var(--muted);font-size:11px;margin-top:20px}.actions{margin:15px 0 23px}.small{font-size:12px;color:var(--muted)}.danger{color:#b42318}.good{color:#087647}.sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.status{font-size:12px;color:var(--green)}@media(max-width:850px){.grid,.two,.stats{grid-template-columns:1fr 1fr}.head{flex-wrap:wrap}.brandimg{width:min(480px,100%)}}@media(max-width:570px){.grid,.two,.stats,.checks{grid-template-columns:1fr}.wrap{padding:15px}.card{padding:16px}}@page{size:A4 landscape;margin:10mm}@media print{body{background:#fff}.wrap{padding:10px;max-width:none}.head{padding:8px 15px}.brandimg{width:350px}.card{break-inside:avoid;box-shadow:none;padding:13px;margin-bottom:10px}.actions,.noprint{display:none!important}.stats{grid-template-columns:repeat(4,1fr)}.stat .num{font-size:20px}h1{font-size:23px}h2{font-size:16px}.notice{font-size:11px}}
-</style><style>.actions #export,.actions #json,.actions #import,.actions #file,.actions #saved{display:none!important}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.stats{grid-template-columns:1fr}}</style></head><body><header><div class="head"><img alt="IP Conseils et Rénov’Conseils" class="brandimg" src="assets/logo.png"/><div class="tag">Votre projet. Notre expertise.<br/>Outil interne — Rendez-vous découverte (R1)</div></div></header><main class="wrap"><h1>Calculette financement — Rendez-vous découverte</h1><p class="intro">Évaluation rapide de la capacité et du budget travaux selon la fiche pratique réseau du 30 avril 2026.</p><div class="row actions"><button class="btn" id="print">Imprimer / PDF</button><button class="btn alt" id="export">Exporter la synthèse CSV</button><button class="btn alt" id="json">Sauvegarder le dossier JSON</button><button class="btn alt" id="import">Importer JSON</button><input accept=".json" hidden="" id="file" type="file"/><button class="btn alt" id="reset">Réinitialiser</button><span class="status" id="saved">Sauvegarde locale automatique</span></div>
-<section class="card"><div class="sectionhead"><h2>1. Projet et capacité du ménage</h2><span class="pill">Méthode R1 : 1/3 des revenus</span></div><div class="grid"><div class="field"><label for="ref">Référence du dossier</label><input id="ref" placeholder="Client / dossier"/></div><div class="field"><label for="revenus">Revenus mensuels retenus (€)</label><input id="revenus" min="0" step="0.01" type="number" value=""/></div><div class="field"><label for="credits">Mensualités des crédits en cours (€)</label><input id="credits" min="0" step="0.01" type="number" value=""/></div><div class="field"><label for="travaux">Budget travaux envisagé (€)</label><input id="travaux" min="0" step="1" type="number" value=""/></div><div class="field"><label for="apport">Apport mobilisable pour les travaux (€)</label><input id="apport" min="0" step="1" type="number" value=""/></div><div class="field"><label for="solder">Mensualités de crédits pouvant être soldés (€)</label><input id="solder" min="0" step="0.01" type="number" value=""/><small>Scénario alternatif uniquement, sous réserve du remboursement effectif.</small></div></div><div class="stats" style="margin-top:17px"><div class="stat"><div class="lbl">Plafond pédagogique (1/3)</div><div class="num" id="plafond">—</div></div><div class="stat primary"><div class="lbl">Mensualité disponible</div><div class="num" id="dispo">—</div><div class="hint">Plafond moins crédits en cours</div></div><div class="stat"><div class="lbl">Besoin de financement travaux</div><div class="num" id="besoin">—</div></div><div class="stat" style="background:#edf9f2;border-color:#bdebd0"><div class="lbl">Disponible après crédits soldés</div><div class="num">0 €</div></div></div></section>
-<section class="card"><h2>2. Budget estimatif sans Éco-PTZ</h2><p class="small">Coefficients terrain de la fiche pratique : 15 ans = mensualité × 2/3 × 180 ; 20 ans = × 0,63 × 240 ; 25 ans = × 0,57 × 300.</p><div class="tablebox"><table><thead><tr><th>Durée</th><th>Coefficient</th><th>Mensualité disponible</th><th>Enveloppe travaux indicative</th><th>Écart avec besoin</th></tr></thead><tbody id="sansRows"></tbody></table></div></section>
-<section class="card"><h2>3. Éco-PTZ + complément éventuel</h2><div class="grid"><div class="field"><label for="eco">Palier Éco-PTZ envisagé</label><select id="eco"><option value="0">Sans Éco-PTZ</option><option value="7000">7 000 € — 15 ans (fenêtres)</option><option value="15000">15 000 € — 15 ans (1 action)</option><option value="25000">25 000 € — 15 ans (2 actions)</option><option value="30000">30 000 € — 15 ans (3 actions)</option><option selected="" value="50000">50 000 € — 20 ans (rénovation globale)</option></select><small>Palier à confirmer selon l'éligibilité du projet.</small></div><div class="field"><label for="duree">Durée du prêt complémentaire</label><select id="duree"><option value="15">15 ans</option><option selected="" value="20">20 ans</option><option value="25">25 ans</option></select></div><div class="field"><label for="marge">Marge de mensualité à conserver (€)</label><input id="marge" min="0" step="1" type="number" value=""/><small>Réserve volontaire avant calcul du complément.</small></div></div><div class="stats" style="margin-top:18px"><div class="stat"><div class="lbl">Mensualité Éco-PTZ</div><div class="num" id="ecoMens">—</div><div class="hint" id="ecoDur">—</div></div><div class="stat"><div class="lbl">Mensualité restant disponible</div><div class="num" id="reste">—</div></div><div class="stat"><div class="lbl">Complément estimatif</div><div class="num" id="complement">—</div></div><div class="stat primary"><div class="lbl">Enveloppe totale indicative</div><div class="num" id="total">—</div></div></div><div class="soft" style="margin-top:13px"><strong>Comparaison au projet :</strong> <span id="ecart">—</span><br/><span class="small" id="interpretation"></span></div><p class="small">Mensualité Éco-PTZ calculée par capital ÷ nombre de mois, hors assurance et frais. Le complément utilise les coefficients pédagogiques de la fiche, et non un taux bancaire contractuel.</p></section>
-<section class="card"><h2>4. Leviers d'ajustement à discuter</h2><div class="stats"><div class="stat"><div class="lbl">Mensualité libérée si crédits soldés</div><div class="num" id="liberee">—</div></div><div class="stat"><div class="lbl">Enveloppe totale avec crédits soldés</div><div class="num" id="totalAlt">—</div></div><div class="stat"><div class="lbl">Apport supplémentaire théorique requis</div><div class="num" id="apportPlus">—</div></div><div class="stat"><div class="lbl">Réduction théorique du budget travaux</div><div class="num" id="reduction">—</div></div></div><p class="small">Les hypothèses de remboursement anticipé, d'apport et de travaux doivent être confirmées ; aucune éligibilité ou faisabilité bancaire n'est présumée.</p></section>
-<section class="card"><h2>5. Checklist R1 et points à approfondir</h2><div class="checks" id="checklist"></div><h3>Observations / arbitrages envisagés</h3><div class="field"><textarea id="notes" placeholder="Informations manquantes, pistes d'ajustement, points à vérifier au R2…" rows="3"></textarea></div></section>
-<section class="card"><div class="notice"><strong>Usage interne — estimation pédagogique, pas une simulation ni une offre de crédit.</strong> La règle du tiers et les coefficients de la fiche sont des raccourcis d'orientation. Ils ne remplacent pas le calcul réglementaire du taux d'effort, l'assurance, les frais, le reste à vivre, les règles de chaque banque, les conditions Éco-PTZ et l'étude des justificatifs. Les montants d'Éco-PTZ et durées affichés sont les repères de la fiche du 30 avril 2026, à vérifier au regard des règles applicables à la date du dossier. Aucun accord de financement ni droit à l'aide n'est garanti. Éviter de saisir des données personnelles sensibles dans la référence ou les notes si le poste est partagé.</div><p class="footer">Document interne réseau IP Conseils / Rénov’Conseils — Confidentiel — Toute diffusion interdite. Fonctionne hors ligne ; les données sont enregistrées localement dans ce navigateur.</p></section></main>
-<script>
-(()=>{'use strict';const $=id=>document.getElementById(id),ids=['ref','revenus','credits','travaux','apport','solder','eco','duree','marge','notes'],key='ipconseils-r1-calculette-v1',checks=['Revenus et charges identifiés','Prêts en cours et capitaux restants dus (CRD) relevés','Apport / épargne mobilisable vérifié','Usage du bien (résidence principale, etc.) clarifié','Statut primo-accédant vérifié si concerné','DPE projeté et nature des travaux identifiés','Éligibilité Éco-PTZ et devis à vérifier','Pièces à transmettre et date objectif fixées'];const factors={15:120,20:151.2,25:171};const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);const num=id=>Math.max(0,Number($(id).value)||0);let last={};$('checklist').innerHTML=checks.map((s,i)=>`<label class="check"><input type="checkbox" id="c${i}"><span>${s}</span></label>`).join('');function update(){const r=num('revenus'),c=num('credits'),trav=num('travaux'),ap=num('apport'),sol=Math.min(num('solder'),c),margin=num('marge'),plaf=r/3,dispo=Math.max(0,plaf-c),alt=Math.max(0,plaf-c+sol),besoin=Math.max(0,trav-ap),eco=num('eco'),duration=eco===50000?240:180,ecoMens=eco/duration,rem=Math.max(0,dispo-ecoMens-margin),remAlt=Math.max(0,alt-ecoMens-margin),d=Number($('duree').value),compl=rem*factors[d],total=eco+compl,totalAlt=eco+remAlt*factors[d],gap=total-besoin;[['plafond',plaf],['dispo',dispo],['besoin',besoin],['ecoMens',ecoMens],['reste',rem],['complement',compl],['total',total],['liberee',sol],['totalAlt',totalAlt],['apportPlus',Math.max(0,-gap)],['reduction',Math.max(0,-gap)]].forEach(([id,v])=>$(id).textContent=euro(v));$('ecoDur').textContent=eco?`${duration/12} ans · hors assurance`:'Aucun Éco-PTZ';$('sansRows').innerHTML=[15,20,25].map(y=>{const env=dispo*factors[y],g=env-besoin;return `<tr><td>${y} ans</td><td>${y===15?'2/3':y===20?'0,63':'0,57'} × ${y*12}</td><td>${euro(dispo)}</td><td><strong>${euro(env)}</strong></td><td class="${g>=0?'good':'danger'}">${g>=0?'+':''}${euro(g)}</td></tr>`}).join('');$('ecart').textContent=(gap>=0?'+':'')+euro(gap)+' par rapport au besoin net de '+euro(besoin);$('interpretation').textContent=ecoMens>dispo?'Attention : la mensualité Éco-PTZ dépasse déjà la mensualité disponible.':gap>=0?'Enveloppe théorique supérieure ou égale au besoin : faisabilité et éligibilité à confirmer.':'Enveloppe théorique inférieure au besoin : examiner les leviers d’ajustement.';last={plaf,dispo,besoin,eco,ecoMens,rem,compl,total,totalAlt,gap,trav,ap,r,c,d,margin};save()}function state(){return {fields:Object.fromEntries(ids.map(id=>[id,$(id).value])),checks:checks.map((_,i)=>$('c'+i).checked)}}function apply(s){if(!s||!s.fields)return;ids.forEach(id=>{if(s.fields[id]!==undefined)$(id).value=s.fields[id]});if(Array.isArray(s.checks))s.checks.forEach((v,i)=>{if($('c'+i))$('c'+i).checked=!!v});update()}function save(){try{localStorage.setItem(key,JSON.stringify(state()));$('saved').textContent='Enregistré localement'}catch(e){$('saved').textContent='Sauvegarde indisponible'}}function download(filename,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}ids.forEach(id=>$(id).addEventListener('input',update));checks.forEach((_,i)=>$('c'+i).addEventListener('change',save));$('print').onclick=()=>window.print();$('json').onclick=()=>download('fiche_R1_financement.json',JSON.stringify({...state(),version:1},null,2),'application/json');$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{const f=e.target.files[0];if(f){apply(JSON.parse(await f.text()));alert('Dossier importé.')}}catch(err){alert('Fichier invalide.')}e.target.value=''};$('export').onclick=()=>{const rows=[['Indicateur','Valeur'],['Référence',$('ref').value],['Revenus mensuels',last.r],['Crédits mensuels',last.c],['Mensualité disponible',last.dispo],['Budget travaux',last.trav],['Apport',last.ap],['Besoin net',last.besoin],['Éco-PTZ',last.eco],['Mensualité Éco-PTZ',last.ecoMens],['Durée complément (ans)',last.d],['Complément indicatif',last.compl],['Enveloppe totale',last.total],['Écart',last.gap],['Notes',$('notes').value]];download('synthese_R1_financement.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8')};$('reset').onclick=()=>{if(confirm('Effacer toutes les données de cette fiche ?')){localStorage.removeItem(key);ids.forEach(id=>{if($(id).tagName==='SELECT')$(id).selectedIndex=0;else $(id).value=''});checks.forEach((_,i)=>$('c'+i).checked=false);update()}};try{const old=JSON.parse(localStorage.getItem(key));if(old)apply(old);else update()}catch(e){update()}})();
-</script></body></html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Calculette R1 — IP Conseils / Rénov’Conseils</title>
+    <style>
+        :root {
+            --pink: #ec3b83;
+            --ink: #1f2937;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --bg: #f5f6fa;
+            --green: #147d59
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink)
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 4px solid var(--pink)
+        }
+
+        .head {
+            max-width: 1260px;
+            margin: auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .brandimg {
+            display: block;
+            width: min(470px, 60vw);
+            height: auto
+        }
+
+        .tag {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .wrap {
+            max-width: 1260px;
+            margin: auto;
+            padding: 25px 22px 50px
+        }
+
+        h1 {
+            font-size: 29px;
+            margin: 5px 0 7px
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 0 0 17px
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 16px 0 9px
+        }
+
+        .intro {
+            color: var(--muted);
+            margin: 0 0 20px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px
+        }
+
+        .two {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 20px #12213b08
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            padding: 11px;
+            font: inherit;
+            background: #fff;
+            color: var(--ink)
+        }
+
+        .field small {
+            font-size: 11px;
+            color: var(--muted);
+            display: block;
+            margin-top: 5px
+        }
+
+        .pill {
+            display: inline-block;
+            background: #fff0f6;
+            color: #a81f59;
+            padding: 5px 9px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px
+        }
+
+        .stat {
+            padding: 15px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--line)
+        }
+
+        .stat.primary {
+            background: #fff1f7;
+            border-color: #ffc9df
+        }
+
+        .stat.green {
+            background: #effaf4;
+            border-color: #bcebd1
+        }
+
+        .stat .lbl {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .stat .num {
+            font-size: 25px;
+            font-weight: 800;
+            margin-top: 8px;
+            overflow-wrap: anywhere
+        }
+
+        .stat .hint {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px
+        }
+
+        .tablebox {
+            overflow-x: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 14px
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--line)
+        }
+
+        th {
+            background: #f7f8fb;
+            color: #475569;
+            font-size: 12px
+        }
+
+        td strong {
+            color: #a51e59
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .btn {
+            border: 0;
+            background: var(--pink);
+            color: white;
+            border-radius: 9px;
+            padding: 11px 16px;
+            font-weight: bold;
+            cursor: pointer
+        }
+
+        .btn.alt {
+            background: #e9edf3;
+            color: #263347
+        }
+
+        .btn:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #f7a8c9
+        }
+
+        .notice {
+            padding: 14px;
+            background: #fff9ed;
+            border-left: 4px solid #d69e24;
+            border-radius: 7px;
+            font-size: 13px;
+            line-height: 1.55
+        }
+
+        .soft {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 10px
+        }
+
+        .checks {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px
+        }
+
+        .check {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            font-size: 13px
+        }
+
+        .check input {
+            accent-color: var(--pink);
+            width: 17px;
+            height: 17px
+        }
+
+        .footer {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 20px
+        }
+
+        .actions {
+            margin: 15px 0 23px
+        }
+
+        .small {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .danger {
+            color: #b42318
+        }
+
+        .good {
+            color: #087647
+        }
+
+        .sectionhead {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center
+        }
+
+        .status {
+            font-size: 12px;
+            color: var(--green)
+        }
+
+        @media(max-width:850px) {
+
+            .grid,
+            .two,
+            .stats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .head {
+                flex-wrap: wrap
+            }
+
+            .brandimg {
+                width: min(480px, 100%)
+            }
+        }
+
+        @media(max-width:570px) {
+
+            .grid,
+            .two,
+            .stats,
+            .checks {
+                grid-template-columns: 1fr
+            }
+
+            .wrap {
+                padding: 15px
+            }
+
+            .card {
+                padding: 16px
+            }
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 10mm
+        }
+
+        @media print {
+            body {
+                background: #fff
+            }
+
+            .wrap {
+                padding: 10px;
+                max-width: none
+            }
+
+            .head {
+                padding: 8px 15px
+            }
+
+            .brandimg {
+                width: 350px
+            }
+
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                padding: 13px;
+                margin-bottom: 10px
+            }
+
+            .actions,
+            .noprint {
+                display: none !important
+            }
+
+            .stats {
+                grid-template-columns: repeat(4, 1fr)
+            }
+
+            .stat .num {
+                font-size: 20px
+            }
+
+            h1 {
+                font-size: 23px
+            }
+
+            h2 {
+                font-size: 16px
+            }
+
+            .notice {
+                font-size: 11px
+            }
+        }
+    </style>
+    <style>
+        .actions #export,
+        .actions #json,
+        .actions #import,
+        .actions #file,
+        .actions #saved {
+            display: none !important
+        }
+
+        .stats {
+            grid-template-columns: repeat(4, minmax(0, 1fr))
+        }
+
+        @media(max-width:800px) {
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:480px) {
+            .stats {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="head"><img alt="IP Conseils et Rénov’Conseils" class="brandimg" src="assets/logo.png" />
+            <div class="tag">Votre projet. Notre expertise.<br />Outil interne — Rendez-vous découverte (R1)</div>
+        </div>
+    </header>
+    <main class="wrap">
+        <div class="noprint" style="margin:10px 0 18px"><a href="index.html"
+                        style="display:inline-block;background:#fff0f6;border:1px solid #ffc9df;border-radius:8px;padding:8px 14px;font:700 13px Arial,Helvetica,sans-serif;color:#a81f59;text-decoration:none">&larr;
+                        Retour à la liste des outils </a></div>
+        <h1>Calculette financement — Rendez-vous découverte</h1>
+        
+        <p class="intro">Évaluation rapide de la capacité et du budget travaux selon la fiche pratique réseau du 30
+            avril 2026.</p>
+        <div class="row actions"><button class="btn" id="print">Imprimer / PDF</button><button class="btn alt"
+                id="export">Exporter la synthèse CSV</button><button class="btn alt" id="json">Sauvegarder le dossier
+                JSON</button><button class="btn alt" id="import">Importer JSON</button><input accept=".json" hidden=""
+                id="file" type="file" /><button class="btn alt" id="reset">Réinitialiser</button><span class="status"
+                id="saved">Sauvegarde locale automatique</span></div>
+        <section class="card">
+            <div class="sectionhead">
+                <h2>1. Projet et capacité du ménage</h2><span class="pill">Méthode R1 : 1/3 des revenus</span>
+            </div>
+            <div class="grid">
+                <div class="field"><label for="ref">Référence du dossier</label><input id="ref"
+                        placeholder="Client / dossier" /></div>
+                <div class="field"><label for="revenus">Revenus mensuels retenus (€)</label><input id="revenus" min="0"
+                        step="0.01" type="number" value="" /></div>
+                <div class="field"><label for="credits">Mensualités des crédits en cours (€)</label><input id="credits"
+                        min="0" step="0.01" type="number" value="" /></div>
+                <div class="field"><label for="travaux">Budget travaux envisagé (€)</label><input id="travaux" min="0"
+                        step="1" type="number" value="" /></div>
+                <div class="field"><label for="apport">Apport mobilisable pour les travaux (€)</label><input id="apport"
+                        min="0" step="1" type="number" value="" /></div>
+                <div class="field"><label for="solder">Mensualités de crédits pouvant être soldés (€)</label><input
+                        id="solder" min="0" step="0.01" type="number" value="" /><small>Scénario alternatif uniquement,
+                        sous réserve du remboursement effectif.</small></div>
+            </div>
+            <div class="stats" style="margin-top:17px">
+                <div class="stat">
+                    <div class="lbl">Plafond pédagogique (1/3)</div>
+                    <div class="num" id="plafond">—</div>
+                </div>
+                <div class="stat primary">
+                    <div class="lbl">Mensualité disponible</div>
+                    <div class="num" id="dispo">—</div>
+                    <div class="hint">Plafond moins crédits en cours</div>
+                </div>
+                <div class="stat">
+                    <div class="lbl">Besoin de financement travaux</div>
+                    <div class="num" id="besoin">—</div>
+                </div>
+                <div class="stat" style="background:#edf9f2;border-color:#bdebd0">
+                    <div class="lbl">Disponible après crédits soldés</div>
+                    <div class="num">0 €</div>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <h2>2. Budget estimatif sans Éco-PTZ</h2>
+            <p class="small">Coefficients terrain de la fiche pratique : 15 ans = mensualité × 2/3 × 180 ; 20 ans = ×
+                0,63 × 240 ; 25 ans = × 0,57 × 300.</p>
+            <div class="tablebox">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Durée</th>
+                            <th>Coefficient</th>
+                            <th>Mensualité disponible</th>
+                            <th>Enveloppe travaux indicative</th>
+                            <th>Écart avec besoin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sansRows"></tbody>
+                </table>
+            </div>
+        </section>
+        <section class="card">
+            <h2>3. Éco-PTZ + complément éventuel</h2>
+            <div class="grid">
+                <div class="field"><label for="eco">Palier Éco-PTZ envisagé</label><select id="eco">
+                        <option value="0">Sans Éco-PTZ</option>
+                        <option value="7000">7 000 € — 15 ans (fenêtres)</option>
+                        <option value="15000">15 000 € — 15 ans (1 action)</option>
+                        <option value="25000">25 000 € — 15 ans (2 actions)</option>
+                        <option value="30000">30 000 € — 15 ans (3 actions)</option>
+                        <option selected="" value="50000">50 000 € — 20 ans (rénovation globale)</option>
+                    </select><small>Palier à confirmer selon l'éligibilité du projet.</small></div>
+                <div class="field"><label for="duree">Durée du prêt complémentaire</label><select id="duree">
+                        <option value="15">15 ans</option>
+                        <option selected="" value="20">20 ans</option>
+                        <option value="25">25 ans</option>
+                    </select></div>
+                <div class="field"><label for="marge">Marge de mensualité à conserver (€)</label><input id="marge"
+                        min="0" step="1" type="number" value="" /><small>Réserve volontaire avant calcul du
+                        complément.</small></div>
+            </div>
+            <div class="stats" style="margin-top:18px">
+                <div class="stat">
+                    <div class="lbl">Mensualité Éco-PTZ</div>
+                    <div class="num" id="ecoMens">—</div>
+                    <div class="hint" id="ecoDur">—</div>
+                </div>
+                <div class="stat">
+                    <div class="lbl">Mensualité restant disponible</div>
+                    <div class="num" id="reste">—</div>
+                </div>
+                <div class="stat">
+                    <div class="lbl">Complément estimatif</div>
+                    <div class="num" id="complement">—</div>
+                </div>
+                <div class="stat primary">
+                    <div class="lbl">Enveloppe totale indicative</div>
+                    <div class="num" id="total">—</div>
+                </div>
+            </div>
+            <div class="soft" style="margin-top:13px"><strong>Comparaison au projet :</strong> <span
+                    id="ecart">—</span><br /><span class="small" id="interpretation"></span></div>
+            <p class="small">Mensualité Éco-PTZ calculée par capital ÷ nombre de mois, hors assurance et frais. Le
+                complément utilise les coefficients pédagogiques de la fiche, et non un taux bancaire contractuel.</p>
+        </section>
+        <section class="card">
+            <h2>4. Leviers d'ajustement à discuter</h2>
+            <div class="stats">
+                <div class="stat">
+                    <div class="lbl">Mensualité libérée si crédits soldés</div>
+                    <div class="num" id="liberee">—</div>
+                </div>
+                <div class="stat">
+                    <div class="lbl">Enveloppe totale avec crédits soldés</div>
+                    <div class="num" id="totalAlt">—</div>
+                </div>
+                <div class="stat">
+                    <div class="lbl">Apport supplémentaire théorique requis</div>
+                    <div class="num" id="apportPlus">—</div>
+                </div>
+                <div class="stat">
+                    <div class="lbl">Réduction théorique du budget travaux</div>
+                    <div class="num" id="reduction">—</div>
+                </div>
+            </div>
+            <p class="small">Les hypothèses de remboursement anticipé, d'apport et de travaux doivent être confirmées ;
+                aucune éligibilité ou faisabilité bancaire n'est présumée.</p>
+        </section>
+        <section class="card">
+            <h2>5. Checklist R1 et points à approfondir</h2>
+            <div class="checks" id="checklist"></div>
+            <h3>Observations / arbitrages envisagés</h3>
+            <div class="field"><textarea id="notes"
+                    placeholder="Informations manquantes, pistes d'ajustement, points à vérifier au R2…"
+                    rows="3"></textarea></div>
+        </section>
+        <section class="card">
+            <div class="notice"><strong>Usage interne — estimation pédagogique, pas une simulation ni une offre de
+                    crédit.</strong> La règle du tiers et les coefficients de la fiche sont des raccourcis
+                d'orientation. Ils ne remplacent pas le calcul réglementaire du taux d'effort, l'assurance, les frais,
+                le reste à vivre, les règles de chaque banque, les conditions Éco-PTZ et l'étude des justificatifs. Les
+                montants d'Éco-PTZ et durées affichés sont les repères de la fiche du 30 avril 2026, à vérifier au
+                regard des règles applicables à la date du dossier. Aucun accord de financement ni droit à l'aide n'est
+                garanti. Éviter de saisir des données personnelles sensibles dans la référence ou les notes si le poste
+                est partagé.</div>
+            <p class="footer">Document interne réseau IP Conseils / Rénov’Conseils — Confidentiel — Toute diffusion
+                interdite. Fonctionne hors ligne ; les données sont enregistrées localement dans ce navigateur.</p>
+        </section>
+    </main>
+    <script>
+        (() => { 'use strict'; const $ = id => document.getElementById(id), ids = ['ref', 'revenus', 'credits', 'travaux', 'apport', 'solder', 'eco', 'duree', 'marge', 'notes'], key = 'ipconseils-r1-calculette-v1', checks = ['Revenus et charges identifiés', 'Prêts en cours et capitaux restants dus (CRD) relevés', 'Apport / épargne mobilisable vérifié', 'Usage du bien (résidence principale, etc.) clarifié', 'Statut primo-accédant vérifié si concerné', 'DPE projeté et nature des travaux identifiés', 'Éligibilité Éco-PTZ et devis à vérifier', 'Pièces à transmettre et date objectif fixées']; const factors = { 15: 120, 20: 151.2, 25: 171 }; const euro = n => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n); const num = id => Math.max(0, Number($(id).value) || 0); let last = {}; $('checklist').innerHTML = checks.map((s, i) => `<label class="check"><input type="checkbox" id="c${i}"><span>${s}</span></label>`).join(''); function update() { const r = num('revenus'), c = num('credits'), trav = num('travaux'), ap = num('apport'), sol = Math.min(num('solder'), c), margin = num('marge'), plaf = r / 3, dispo = Math.max(0, plaf - c), alt = Math.max(0, plaf - c + sol), besoin = Math.max(0, trav - ap), eco = num('eco'), duration = eco === 50000 ? 240 : 180, ecoMens = eco / duration, rem = Math.max(0, dispo - ecoMens - margin), remAlt = Math.max(0, alt - ecoMens - margin), d = Number($('duree').value), compl = rem * factors[d], total = eco + compl, totalAlt = eco + remAlt * factors[d], gap = total - besoin;[['plafond', plaf], ['dispo', dispo], ['besoin', besoin], ['ecoMens', ecoMens], ['reste', rem], ['complement', compl], ['total', total], ['liberee', sol], ['totalAlt', totalAlt], ['apportPlus', Math.max(0, -gap)], ['reduction', Math.max(0, -gap)]].forEach(([id, v]) => $(id).textContent = euro(v)); $('ecoDur').textContent = eco ? `${duration / 12} ans · hors assurance` : 'Aucun Éco-PTZ'; $('sansRows').innerHTML = [15, 20, 25].map(y => { const env = dispo * factors[y], g = env - besoin; return `<tr><td>${y} ans</td><td>${y === 15 ? '2/3' : y === 20 ? '0,63' : '0,57'} × ${y * 12}</td><td>${euro(dispo)}</td><td><strong>${euro(env)}</strong></td><td class="${g >= 0 ? 'good' : 'danger'}">${g >= 0 ? '+' : ''}${euro(g)}</td></tr>` }).join(''); $('ecart').textContent = (gap >= 0 ? '+' : '') + euro(gap) + ' par rapport au besoin net de ' + euro(besoin); $('interpretation').textContent = ecoMens > dispo ? 'Attention : la mensualité Éco-PTZ dépasse déjà la mensualité disponible.' : gap >= 0 ? 'Enveloppe théorique supérieure ou égale au besoin : faisabilité et éligibilité à confirmer.' : 'Enveloppe théorique inférieure au besoin : examiner les leviers d’ajustement.'; last = { plaf, dispo, besoin, eco, ecoMens, rem, compl, total, totalAlt, gap, trav, ap, r, c, d, margin }; save() } function state() { return { fields: Object.fromEntries(ids.map(id => [id, $(id).value])), checks: checks.map((_, i) => $('c' + i).checked) } } function apply(s) { if (!s || !s.fields) return; ids.forEach(id => { if (s.fields[id] !== undefined) $(id).value = s.fields[id] }); if (Array.isArray(s.checks)) s.checks.forEach((v, i) => { if ($('c' + i)) $('c' + i).checked = !!v }); update() } function save() { try { localStorage.setItem(key, JSON.stringify(state())); $('saved').textContent = 'Enregistré localement' } catch (e) { $('saved').textContent = 'Sauvegarde indisponible' } } function download(filename, content, type) { const blob = new Blob([content], { type }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) } ids.forEach(id => $(id).addEventListener('input', update)); checks.forEach((_, i) => $('c' + i).addEventListener('change', save)); $('print').onclick = () => window.print(); $('json').onclick = () => download('fiche_R1_financement.json', JSON.stringify({ ...state(), version: 1 }, null, 2), 'application/json'); $('import').onclick = () => $('file').click(); $('file').onchange = async e => { try { const f = e.target.files[0]; if (f) { apply(JSON.parse(await f.text())); alert('Dossier importé.') } } catch (err) { alert('Fichier invalide.') } e.target.value = '' }; $('export').onclick = () => { const rows = [['Indicateur', 'Valeur'], ['Référence', $('ref').value], ['Revenus mensuels', last.r], ['Crédits mensuels', last.c], ['Mensualité disponible', last.dispo], ['Budget travaux', last.trav], ['Apport', last.ap], ['Besoin net', last.besoin], ['Éco-PTZ', last.eco], ['Mensualité Éco-PTZ', last.ecoMens], ['Durée complément (ans)', last.d], ['Complément indicatif', last.compl], ['Enveloppe totale', last.total], ['Écart', last.gap], ['Notes', $('notes').value]]; download('synthese_R1_financement.csv', '\ufeff' + rows.map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(';')).join('\r\n'), 'text/csv;charset=utf-8') }; $('reset').onclick = () => { if (confirm('Effacer toutes les données de cette fiche ?')) { localStorage.removeItem(key); ids.forEach(id => { if ($(id).tagName === 'SELECT') $(id).selectedIndex = 0; else $(id).value = '' }); checks.forEach((_, i) => $('c' + i).checked = false); update() } }; try { const old = JSON.parse(localStorage.getItem(key)); if (old) apply(old); else update() } catch (e) { update() } })();
+    </script>
+</body>
+
+</html>
